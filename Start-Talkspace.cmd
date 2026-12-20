@@ -12,7 +12,7 @@ if errorlevel 1 (
     goto failed
 )
 echo Сборка Talkspace. При первом запуске потребуется интернет.
-docker compose up -d --build
+docker compose up -d --build app
 if errorlevel 1 goto failed
 echo Проверка главной страницы...
 for /L %%i in (1,1,90) do (
