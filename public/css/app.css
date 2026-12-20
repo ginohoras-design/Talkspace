@@ -1,0 +1,2018 @@
+/* =========================
+   RESET (мягкий, безопасный)
+========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+/* место под скроллбар резервируется всегда, чтобы страница не прыгала при открытии бокового меню */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* =========================
+   VARIABLES / THEME
+========================= */
+/* Две темы на одних переменных. Светлая — по умолчанию, тёмная включается через <html data-theme="dark">
+   (переключатель в шапке, выбор хранится в localStorage) */
+
+/* Светлая: тёплая бумага + шалфейный акцент */
+:root {
+    color-scheme: light;
+
+    --bg-main: #f6f4ef;
+    --bg-panel: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f0ede6;
+
+    --text-main: #1f1d1a;
+    --text-soft: rgba(31, 29, 26, 0.85);
+    --text-faint: rgba(31, 29, 26, 0.6);
+    --text-muted: #6b665d;
+
+    --accent: #2f7d57;
+    --accent-soft: rgba(47, 125, 87, 0.12);
+    --on-accent: #ffffff;
+
+    --like: #e0455a;
+    --like-soft: rgba(224, 69, 90, 0.1);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.07);
+    --danger-text: #b91c1c;
+
+    --border: rgba(60, 45, 30, 0.1);
+    --border-strong: rgba(60, 45, 30, 0.16);
+    --hover: rgba(60, 45, 30, 0.05);
+    --shadow-card: 0 4px 16px rgba(60, 45, 30, 0.06);
+    --shadow-panel: 8px 0 24px rgba(60, 45, 30, 0.12);
+    --overlay: rgba(30, 25, 20, 0.35);
+    --radius: 14px;
+}
+
+/* Тёмная: тёплый графит + шалфейный акцент */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-main: #1b1a18;
+    --bg-panel: #141412;
+    --bg-card: #23221f;
+    --bg-input: #2b2a26;
+
+    --text-main: #ece7df;
+    --text-soft: rgba(236, 231, 223, 0.85);
+    --text-faint: rgba(236, 231, 223, 0.6);
+    --text-muted: #a8a196;
+
+    --accent: #8cc4a4;
+    --accent-soft: rgba(140, 196, 164, 0.14);
+    --on-accent: #14201a;
+
+    --like: #f0727a;
+    --like-soft: rgba(240, 114, 122, 0.14);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.08);
+    --danger-text: #fca5a5;
+
+    --border: rgba(255, 245, 230, 0.08);
+    --border-strong: rgba(255, 245, 230, 0.13);
+    --hover: rgba(255, 245, 230, 0.06);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --shadow-panel: 8px 0 24px rgba(0, 0, 0, 0.4);
+    --overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* плавная смена цветов при переключении темы */
+body,
+nav,
+.post,
+.card,
+.draft-card {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--text-main);
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background: linear-gradient(
+        180deg,
+        var(--bg-panel),
+        var(--bg-panel)
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+.header,
+.header__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Логотип */
+.header__logo,
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+.header input[type="search"],
+.header input[type="text"] {
+    width: 100%;
+    max-width: 420px;
+
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    padding: 10px 16px;
+    color: var(--text-main);
+
+    outline: none;
+}
+
+.header input::placeholder {
+    color: var(--text-muted);
+}
+
+/* =========================
+   HEADER ACTIONS
+========================= */
+.header__actions,
+.header .actions {
+    display: flex;
+    gap: 12px;
+}
+
+button,
+.button {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover,
+.button:hover {
+    background: var(--hover);
+}
+
+/* Акцентные кнопки */
+.button--primary,
+button.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+}
+
+.button--primary:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+}
+
+/* =========================
+   POST CARD
+========================= */
+.post,
+.post-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+
+    padding: 16px 18px;
+    margin-bottom: 16px;
+}
+
+/* Автор */
+.post__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+/* Текст поста */
+.post__content {
+    font-size: 15px;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+/* =========================
+   POST ACTIONS
+========================= */
+.post__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.post__actions button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* =========================
+   COMMENTS
+========================= */
+.comments {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.comment {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+
+    font-size: 14px;
+}
+
+.comment__author {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.comment__text {
+    color: var(--text-main);
+}
+
+/* =========================
+   COMMENT INPUT
+========================= */
+.comment-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.comment-form input {
+    flex: 1;
+
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    padding: 10px 14px;
+    color: var(--text-main);
+}
+
+/* =========================
+   DROPDOWN (темы)
+========================= */
+.dropdown,
+.menu {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px 14px;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.dropdown a:hover {
+    background: var(--hover);
+}
+
+/* =========================
+   LINKS
+========================= */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   HEADER FIX (HORIZONTAL)
+========================= */
+
+header {
+    width: 100%;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+}
+
+/* основной контейнер шапки */
+header > div,
+.header,
+.header__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* логотип */
+header h1,
+header .logo,
+header a:first-child {
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* блок "Темы" */
+header nav,
+header .topics {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+/* поиск — по центру */
+header form,
+header input[type="search"],
+header input[type="text"] {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 360px;
+    width: 100%;
+}
+
+/* кнопки справа */
+header .auth,
+header .actions,
+header .buttons {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+/* =========================
+   NAVIGATION (TAILWIND FIX)
+========================= */
+
+nav {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+}
+
+/* container */
+nav > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* main bar */
+nav .h-16,
+nav .flex.justify-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+/* left group */
+nav .flex > .flex {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* logo */
+.header-logo a {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* links */
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* search */
+nav input[type="text"] {
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: var(--text-main);
+    width: 260px;
+}
+
+/* buttons */
+nav .btn,
+nav button {
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* auth area right */
+nav > div > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* responsive OFF (desktop only for now) */
+@media (max-width: 640px) {
+    .sm\:flex {
+        display: none !important;
+    }
+}
+
+/* =========================
+   TAILWIND hidden FIX
+========================= */
+
+/* отменяем hidden */
+.hidden {
+    display: flex !important;
+}
+
+/* основной навигационный блок */
+nav .hidden.space-x-8 {
+    display: flex !important;
+    align-items: center;
+    gap: 16px;
+}
+
+/* правый блок (auth / guest) */
+nav .hidden.sm\:flex {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ===== HIDE BREEZE MOBILE MENU ON DESKTOP ===== */
+
+/* скрываем responsive-меню */
+nav .sm\:hidden {
+    display: none !important;
+}
+
+/* =========================
+   HEADER SPACING FIX
+========================= */
+
+/* левая группа занимает всё свободное место, "Создать" прижимается вправо к профилю */
+nav .flex.justify-between > .flex,
+nav .space-x-8 {
+    flex: 1;
+}
+
+nav .space-x-8 > a[href*="create"] {
+    margin-left: auto;
+}
+
+/* поле поиска */
+nav input[type="text"] {
+    margin-left: 24px;
+}
+
+/* =========================
+   BURGER + SIDE MENU
+========================= */
+
+nav .burger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background .2s, border-color .2s;
+}
+
+nav .burger-btn:hover,
+nav .burger-btn.is-open {
+    background: var(--bg-input);
+    border-color: var(--border-strong);
+}
+
+nav .burger-btn span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    border-radius: 2px;
+    background: var(--text-main);
+    transition: transform .25s, opacity .2s;
+}
+
+nav .burger-btn.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+nav .burger-btn.is-open span:nth-child(2) { opacity: 0; }
+nav .burger-btn.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+nav > .side-menu-overlay {
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: var(--overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+    z-index: 1100;
+}
+
+nav > .side-menu-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+nav .side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    margin: 0;
+    padding: 16px 12px;
+    overflow-y: auto;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    box-shadow: var(--shadow-panel);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility .25s;
+    z-index: 1200;
+}
+
+nav .side-menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+nav .side-menu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+nav .side-menu__title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+}
+
+nav .side-menu__close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--text-muted);
+}
+
+nav .side-menu__close:hover {
+    background: var(--bg-input);
+    color: var(--text-main);
+}
+
+nav .side-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav .side-menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-main);
+    text-align: left;
+    transition: background .15s;
+}
+
+nav .side-menu__item:hover,
+nav .side-menu__toggle.is-open {
+    background: var(--bg-input);
+}
+
+nav .side-menu__item.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+nav .side-menu__chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    transition: transform .2s;
+}
+
+nav .side-menu__toggle.is-open .side-menu__chevron {
+    transform: rotate(90deg);
+}
+
+nav .side-menu__sub {
+    display: none;
+    margin: 4px 0 4px 12px !important;
+    padding-left: 10px !important;
+    border-left: 1px solid var(--border);
+}
+
+nav .side-menu__sub.is-open {
+    display: block;
+}
+
+nav .side-menu__subitem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: background .15s, color .15s;
+}
+
+nav .side-menu__subitem:hover {
+    background: var(--bg-input);
+    color: var(--text-main);
+}
+
+nav .side-menu__subitem.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+nav .side-menu__count {
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--bg-input);
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+nav .side-menu__empty {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+
+/* =========================
+   ISOLATE BREEZE AUTH PAGES
+========================= */
+
+/* полностью сбрасываем влияние сайта */
+body.antialiased * {
+    box-sizing: border-box;
+}
+
+/* центр экрана */
+body.antialiased {
+    background: var(--bg-input) !important;
+    min-height: 100vh;
+}
+
+/* главный контейнер Breeze */
+body.antialiased .min-h-screen {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 40px 16px !important;
+}
+
+/* карточка формы */
+body.antialiased .w-full.sm\:max-w-md {
+    width: 100% !important;
+    max-width: 420px !important;
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px !important;
+}
+
+/* убираем влияние header/nav/layout */
+body.antialiased header,
+body.antialiased nav,
+body.antialiased .layout {
+    display: none !important;
+}
+
+/* логотип — нормальный, не гигантский */
+body.antialiased svg {
+    width: 0px !important;
+    height: 0x !important;
+    opacity: 0.6;
+}
+
+/* инпуты */
+body.antialiased input {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text-main) !important;
+}
+
+/* кнопка логина */
+body.antialiased button {
+    background: var(--accent) !important;
+    border: none !important;
+    color: var(--on-accent) !important;
+}
+
+/* =========================
+   FINAL BREEZE CENTER FIX
+========================= */
+
+/* min-h-screen должен быть реально на весь экран */
+body.antialiased .min-h-screen {
+    min-height: 100vh !important;
+}
+
+/* убираем стандартный отступ Breeze */
+body.antialiased .pt-6,
+body.antialiased .sm\:pt-0 {
+    padding-top: 0 !important;
+}
+
+/* центрируем строго по вертикали */
+body.antialiased .min-h-screen {
+    justify-content: center !important;
+}
+
+/* делаем карточку визуально крупнее */
+body.antialiased .w-full.sm\:max-w-md {
+    max-width: 460px !important;
+}
+
+/* =========================
+   AUTH — FIX BUTTON SPACING
+========================= */
+
+/* контейнер кнопки и ссылки */
+body.antialiased .flex.items-center.justify-end {
+    gap: 14px !important;          /* расстояние между элементами */
+    margin-top: 18px !important;   /* воздух сверху */
+}
+
+/* ссылка "Forgot your password?" */
+body.antialiased a[href*="password"] {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+body.antialiased a[href*="password"]:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+}
+
+/* кнопка Log in */
+body.antialiased button[type="submit"] {
+    padding: 8px 18px !important;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+/* =========================
+   AUTH — FIX INPUT SPACING
+========================= */
+
+/* каждый блок поля (Email / Password / Remember) */
+body.antialiased form > div {
+    margin-bottom: 14px !important;
+}
+
+/* label */
+body.antialiased label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* input */
+body.antialiased input[type="email"],
+body.antialiased input[type="password"],
+body.antialiased input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 999px;
+}
+
+/* блок Remember me */
+body.antialiased .block.mt-4 {
+    margin-top: 10px !important;
+}
+
+/* =========================
+   FIX PROFILE BUTTON
+========================= */
+
+/* кнопка профиля */
+nav button.inline-flex.items-center {
+    background: transparent !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 999px !important;
+
+    padding: 6px 12px !important;
+    height: auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+
+    font-size: 14px !important;
+    color: var(--text-main) !important;
+}
+
+/* убираем круг */
+nav button.inline-flex.items-center::before,
+nav button.inline-flex.items-center::after {
+    display: none !important;
+}
+
+/* стрелка */
+nav button.inline-flex.items-center svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--text-main) !important;
+    color: var(--text-main) !important;
+    opacity: 1 !important;
+}
+
+/* =========================
+   PROFILE DROPDOWN
+========================= */
+
+/* контейнер dropdown */
+nav [x-show] {
+    position: absolute !important;
+    right: 0;
+    top: calc(100% + 8px);
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    min-width: 160px;
+    padding: 6px 0;
+
+    z-index: 1000;
+}
+
+/* пункты меню */
+nav [x-show] a {
+    display: block;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+/* hover */
+nav [x-show] a:hover {
+    background: var(--hover);
+}
+
+/* родитель кнопки */
+nav .sm\:flex.sm\:items-center.sm\:ms-6 {
+    position: relative !important;
+}
+
+/* =========================
+   PROFILE PAGE (SAFE, CSS ONLY)
+   Target: profile/layout.blade.php
+========================= */
+
+/* основной контейнер профиля */
+.container.col-md-8 {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+
+/* верхняя строка: ник + кнопка подписки */
+.container.col-md-8 > .d-flex.justify-content-between {
+    margin-bottom: 24px !important;
+}
+
+/* ник пользователя */
+.container.col-md-8 h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-main);
+}
+
+/* кнопка подписки */
+.container.col-md-8 form button {
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 14px;
+}
+
+/* =========================
+   PROFILE TABS (Посты / Комменты / Лайки / Подписки)
+========================= */
+
+.container.col-md-8 > .mb-3 {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px !important;
+    flex-wrap: wrap;
+}
+
+/* все кнопки вкладок */
+.container.col-md-8 > .mb-3 .btn {
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+}
+
+/* активная вкладка */
+.container.col-md-8 > .mb-3 .btn-primary {
+    background: var(--accent) !important;
+    border-color: transparent !important;
+    color: var(--on-accent) !important;
+}
+
+/* hover */
+.container.col-md-8 > .mb-3 .btn:hover {
+    background: var(--border);
+}
+
+/* =========================
+   PROFILE CONTENT (yield)
+========================= */
+
+/* заголовки внутри profile-content */
+.container.col-md-8 h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 18px;
+    color: var(--text-main);
+}
+
+.container.col-md-8 h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 24px 0 14px;
+    color: var(--text-main);
+}
+
+/* обычный текст */
+.container.col-md-8 p {
+    color: var(--text-soft);
+    font-size: 15px;
+}
+
+/* разделитель */
+.container.col-md-8 hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+/* =========================
+   USER POSTS (cards)
+   (div with inline border)
+========================= */
+
+.container.col-md-8 div[style*="border"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 16px;
+    padding: 18px 18px;
+    margin-bottom: 16px !important;
+    box-shadow: var(--shadow-card);
+}
+
+/* заголовок поста */
+.container.col-md-8 div[style*="border"] h3 {
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 8px;
+    color: var(--accent);
+}
+
+/* текст поста */
+.container.col-md-8 div[style*="border"] p {
+    margin: 0 0 12px;
+    line-height: 1.55;
+    color: var(--text-soft);
+}
+
+/* мета-информация */
+.container.col-md-8 div[style*="border"] small {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-faint);
+}
+
+/* PROFILE POST: bigger card + bigger padding (CSS only) */
+.container.col-md-8 > div[style]{
+  /* шире/больше прямоугольник */
+  width: 100%;
+  max-width: 820px;         /* можешь поставить 900px если хочешь шире */
+  
+  /* больше воздуха внутри */
+  padding: 28px 30px !important;
+
+  /* больше расстояние между карточками */
+  margin-bottom: 22px !important;
+}
+
+/* отступы текста внутри (на всякий случай, чтобы не прилипало) */
+.container.col-md-8 > div[style] h3{
+  margin: 0 0 12px !important;
+}
+
+.container.col-md-8 > div[style] p{
+  margin: 0 0 10px !important;
+  line-height: 1.6;
+}
+
+/* блок с кнопкой удаления */
+.container.col-md-8 > div[style] button {
+    display: inline-block;
+    margin-top: 18px;
+}
+
+/* =========================
+   PROFILE: ONLY DIVIDERS
+   (comments / likes)
+========================= */
+
+/* разделитель между карточками профиля */
+.container.col-md-8 > .card:not(:last-child) {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* убираем стандартную рамку карточек ТОЛЬКО в профиле */
+.container.col-md-8 > .card {
+    border: none;
+    background: transparent;
+}
+
+/* =========================
+   PROFILE — DELETE POST BUTTON FIX
+========================= */
+
+.container.col-md-8 .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.container.col-md-8 .card-body {
+    padding: 18px;
+}
+
+/* =========================
+   CREATE POST PAGE
+   (resources/views/posts/create.blade.php)
+========================= */
+
+/* центрируем форму */
+.layout .content > h1 + form {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* заголовок */
+.layout .content > h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+/* карточка формы */
+/* .layout .content form {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px 32px;
+} */
+
+/* блоки формы */
+.layout .content form > div {
+    margin-bottom: 22px;
+}
+
+/* label */
+.layout .content form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+/* input + textarea */
+.layout .content form input[type="text"],
+.layout .content form textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--text-main);
+    outline: none;
+}
+
+/* textarea */
+.layout .content form textarea {
+    resize: vertical;
+    min-height: 160px;
+    line-height: 1.6;
+}
+
+/* focus */
+.layout .content form input:focus,
+.layout .content form textarea:focus {
+    border-color: var(--accent);
+}
+
+/* =========================
+   TAGS
+========================= */
+
+.layout .content form > .form-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+/* чекбокс + текст */
+.layout .content form input[type="checkbox"] {
+    accent-color: var(--accent);
+    margin-right: 6px;
+}
+
+/* label тега */
+.layout .content form > .form-tags label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 0;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.layout .content form button[type="submit"] {
+    margin-top: 6px;
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--on-accent);
+    cursor: pointer;
+}
+
+.layout .content form button[type="submit"]:hover {
+    opacity: 0.9;
+}
+
+
+/* =========================
+   MAIN COMMENT FORM (POST)
+========================= */
+
+.comment-form textarea,
+form[action*="comments"] textarea {
+    min-height: 90px !important;
+    max-height: 140px;
+    font-size: 14px;
+    padding: 10px 12px !important;
+}
+
+/* кнопка отправки */
+.comment-form button,
+form[action*="comments"] button {
+    margin-top: 10px;
+    padding: 6px 14px !important;
+    font-size: 14px !important;
+}
+
+/* =========================
+   COMMENTS TREE (LADDER)
+========================= */
+
+/* базовый комментарий */
+.comment {
+    margin-top: 16px;
+    padding-left: 0;
+}
+
+/* вложенные комментарии */
+.comment .comment {
+    margin-left: 28px;
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+}
+
+/* текст комментария */
+.comment__text {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* форма ответа под комментом */
+.comment .comment-form textarea {
+    min-height: 70px !important;
+    font-size: 13px;
+    padding: 8px 10px !important;
+}
+
+/* кнопка ответа */
+.comment .comment-form button {
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+}
+
+/* =========================
+   POST VIEW: REMOVE ACTION BOXES
+========================= */
+
+/* убираем большие боксы вокруг лайка и кнопок */
+.post__actions,
+.post__actions .post-card,
+.post__actions .card,
+form[action*="like"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+/* кнопка лайка — компактная */
+form[action*="like"] button {
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+    border-radius: 999px;
+}
+
+/* =========================
+   POST VIEW — COMMENTS FIX
+========================= */
+
+/* =========================
+   POST PAGE — COMMENTS ONLY
+   (posts.show)
+========================= */
+
+.posts-show .card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.posts-show .card-body {
+    padding: 0 !important;
+}
+
+
+/* отступ между комментариями */
+.card + .card {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================
+   COMMENT HEADER
+========================= */
+
+
+/* ник */
+.comment-header strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* время */
+.comment-header small {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* =========================
+   DELETE BUTTON (INLINE, NO BOX)
+========================= */
+
+.comment-delete {
+    margin-left: auto;
+}
+
+.comment-delete button {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.comment-delete button:hover {
+    color: var(--danger);
+    text-decoration: underline;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================
+   COMMENTS — FIX DELETE BUTTON BOX
+========================= */
+
+/* сам комментарий — без карточного эффекта */
+.comment,
+.mb-3 {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* header комментария */
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+/* имя */
+.comment-header strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* время */
+.comment-header small {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* форма удаления — ВАЖНО */
+.comment-delete {
+    margin-left: auto;          /* ← уводит кнопку вправо */
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* кнопка Удалить */
+.comment-delete button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    font-size: 12px;
+    color: var(--danger);
+    cursor: pointer;
+}
+
+/* hover */
+.comment-delete button:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* =========================
+   COMMENTS TITLE SPACING
+========================= */
+
+/* отступ между "Комментарии (N)" и первым комментарием */
+.comment-header:first-of-type {
+    margin-top: 16px;
+}
+
+/* форма комментария всегда в card.mb-4 перед блоком комментариев */
+.card.mb-4 + .card {
+    margin-top: 6px !important;
+}
+
+/* =========================
+   PROFILE — FIX DELETE POST BUTTON
+   (only profile page)
+========================= */
+
+/* форма удаления поста в профиле */
+.container.col-md-8 div[style*="border"] > form {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-top: 12px;
+}
+
+/* сама кнопка "Удалить пост" */
+.container.col-md-8 div[style*="border"] > form > button {
+    background: var(--accent) !important;
+    border: none !important;
+    border-radius: 999px;
+    padding: 8px 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--on-accent);
+
+    cursor: pointer;
+}
+
+/* =========================
+   PROFILE — FORCE DIVIDERS (comments / likes)
+   Put this at VERY END of app.css
+========================= */
+
+.container.col-md-8 .card{
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* =========================
+   PROFILE — CLEAN DIVIDER (STRAIGHT LINE)
+========================= */
+
+.container.col-md-8 .card{
+  position: relative;
+  overflow: visible !important; /* важно */
+}
+
+.container.col-md-8 .card:not(:last-child)::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;          /* расстояние от карточки */
+  height: 1px;
+  background: var(--border);
+}
+
+
+/* =========================
+   LIKE (сердечко)
+========================= */
+
+/* .layout .content form button[type="submit"] выше красит все сабмиты в акцентную кнопку — перебиваем */
+.layout .content form button.like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color .15s, background .15s, border-color .15s;
+}
+
+.layout .content form button.like-btn:hover {
+    opacity: 1;
+    color: var(--like);
+    border-color: var(--like);
+    background: var(--like-soft);
+}
+
+.layout .content form button.like-btn.is-liked {
+    color: var(--like);
+    border-color: transparent;
+    background: var(--like-soft);
+}
+
+.like-btn__heart {
+    width: 18px;
+    height: 18px;
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill .15s, transform .15s;
+}
+
+.like-btn:hover .like-btn__heart {
+    transform: scale(1.12);
+}
+
+.like-btn.is-liked .like-btn__heart {
+    fill: currentColor;
+}
+
+.like-btn:active .like-btn__heart {
+    transform: scale(0.9);
+}
+
+/* "Удалить" у комментария: .layout .content form button[type="submit"] перебивал цвет и фон */
+.layout .content form.comment-delete button[type="submit"] {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.layout .content form.comment-delete button[type="submit"]:hover {
+    color: var(--danger);
+    opacity: 1;
+}
+
+/* =========================
+   ЧЕРНОВИКИ
+========================= */
+
+/* подпись "Теги" — отдельной строкой над чекбоксами */
+.layout .content form > .form-tags > label:first-child {
+    flex-basis: 100%;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+.layout .content form > .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.layout .content form button[type="submit"].btn-draft {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+}
+
+.layout .content form button[type="submit"].btn-draft:hover {
+    opacity: 1;
+    background: var(--hover);
+}
+
+.form-errors {
+    padding: 12px 16px;
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    font-size: 14px;
+}
+
+.form-errors p {
+    margin: 0;
+}
+
+.flash-success {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.draft-card {
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.draft-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.draft-card p {
+    margin: 0 0 12px;
+    line-height: 1.55;
+    color: var(--text-soft);
+}
+
+.draft-card small {
+    font-size: 13px;
+    color: var(--text-faint);
+}
+
+.draft-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.draft-card__actions form {
+    margin: 0;
+}
+
+.layout .content .draft-card .draft-card__btn {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.layout .content .draft-card .draft-card__btn:hover {
+    opacity: 1;
+    background: var(--hover);
+}
+
+.layout .content .draft-card .draft-card__btn--primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.layout .content .draft-card .draft-card__btn--primary:hover {
+    background: var(--accent);
+    opacity: .9;
+}
+
+.layout .content .draft-card .draft-card__btn--danger:hover {
+    border-color: var(--danger);
+    background: transparent;
+    color: var(--danger);
+}
+
+.dropdown-count {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 12px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* =========================
+   ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
+========================= */
+
+nav .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    transition: color .2s, background .2s, transform .3s;
+}
+
+nav .theme-toggle:hover {
+    background: var(--hover);
+    color: var(--text-main);
+}
+
+nav .theme-toggle:active {
+    transform: rotate(-30deg);
+}
+
+nav .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+nav .theme-toggle__sun,
+:root[data-theme="dark"] nav .theme-toggle__moon {
+    display: none;
+}
+
+:root[data-theme="dark"] nav .theme-toggle__sun {
+    display: block;
+}
+
+/* =========================
+   КОММЕНТАРИИ: КАРТОЧКИ И ВЕТКИ
+========================= */
+
+[x-cloak] {
+    display: none !important;
+}
+
+.comment-thread {
+    margin-top: 12px;
+}
+
+/* карточка одного комментария */
+.comment-box {
+    padding: 12px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--bg-card);
+    scroll-margin-top: 80px;
+}
+
+/* подсветка комментария, к которому вернулись после реакции */
+.comment-box:target {
+    border-color: var(--accent);
+}
+
+.comment-box .comment-header,
+.comment-box .comment-header:first-of-type {
+    margin: 0 0 6px;
+}
+
+.comment-body {
+    margin: 0 0 10px;
+    line-height: 1.55;
+    color: var(--text-main);
+    white-space: pre-line;
+}
+
+/* ответы: сдвиг и вертикальная линия ветки */
+.comment-replies {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+}
+
+.comment-box .comment-reply {
+    margin: 10px 0 0;
+}
+
+/* =========================
+   РЕАКЦИИ-СТИКЕРЫ
+========================= */
+
+.reactions,
+.reactions__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+/* специфичность выше, чем у .layout .content form button[type="submit"] */
+.layout .content form.reactions__form button.reaction-chip,
+.reaction-chip.is-readonly {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-input);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .1s;
+}
+
+.reaction-chip.is-readonly {
+    cursor: default;
+}
+
+.layout .content form.reactions__form button.reaction-chip:hover {
+    opacity: 1;
+    border-color: var(--accent);
+}
+
+.layout .content form.reactions__form button.reaction-chip:active {
+    transform: scale(0.94);
+}
+
+/* моя реакция */
+.layout .content form.reactions__form button.reaction-chip.is-mine {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.reaction-chip__emoji {
+    font-size: 15px;
+}
+
+/* серая кнопка "добавить стикер" */
+/* .layout .content form > div даёт блокам формы margin-bottom — обнуляем */
+.layout .content form.reactions__form > .reaction-picker {
+    position: relative;
+    margin: 0;
+}
+
+.reactions .reaction-add {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-input);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.reactions .reaction-add:hover,
+.reactions .reaction-add.is-open {
+    color: var(--text-main);
+    border-color: var(--text-muted);
+    background: var(--bg-input);
+}
+
+.reaction-add svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.reaction-add__plus {
+    position: absolute;
+    top: 1px;
+    right: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* всплывающий выбор стикера */
+.reaction-picker__menu {
+    position: absolute;
+    /* открывается справа от кнопки, чтобы не закрывать текст комментария */
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+
+.layout .content form.reactions__form button.reaction-picker__item {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .12s, background .12s;
+}
+
+.layout .content form.reactions__form button.reaction-picker__item:hover {
+    opacity: 1;
+    background: var(--hover);
+    transform: scale(1.2);
+}
+
+.layout .content form.reactions__form button.reaction-picker__item.is-mine {
+    background: var(--accent-soft);
+}
+
+/* анимация стикера после клика (без перезагрузки) */
+@keyframes reaction-bump {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+.layout .content form.reactions__form button.reaction-chip.is-bumped {
+    animation: reaction-bump .28s ease-out;
+}
+
+.like-btn.is-bumped .like-btn__heart {
+    animation: reaction-bump .3s ease-out;
+}
