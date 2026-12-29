@@ -71,7 +71,10 @@ Route::get('/users/{user}/comments', [ProfileController::class, 'comments'])
 Route::get('/users/{user}/likes', [ProfileController::class, 'likes'])
     ->name('profile.likes');
 
-Route::resource('posts', PostController::class)
+Route::get('/posts/{post}', [PostController::class, 'show'])
+    ->whereNumber('post')->name('posts.show');
+
+Route::resource('posts', PostController::class)->except('show')
     ->middleware('auth');
 
 require __DIR__.'/auth.php';

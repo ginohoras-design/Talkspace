@@ -24,8 +24,8 @@ class PostController extends Controller
 
         if ($search = $request->input('q')) {
             $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('body', 'like', "%{$search}%");
+                $q->whereLike('title', "%{$search}%")
+                  ->orWhereLike('body', "%{$search}%");
             });
         }
 

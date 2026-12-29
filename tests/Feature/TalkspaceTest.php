@@ -20,6 +20,9 @@ class TalkspaceTest extends TestCase
     public function test_forum_flow(): void
     {
         $this->get('/')->assertOk()->assertSee('Добро пожаловать на Talkspace!');
+        $this->get('/posts/1')->assertOk();
+        $this->get('/posts/create')->assertRedirect('/login');
+        $this->flushSession();
         $credentials = ['email' => 'reader@example.test', 'password' => 'test-only-password'];
         $this->post('/register', $credentials + [
             'username' => 'reader',

@@ -25,7 +25,6 @@ Thumbs.db
 storage/framework/cache/*
 storage/framework/views/*
 storage/logs/*
-composer.lock
 /laravel 
 composer.phar
 .env.testing
