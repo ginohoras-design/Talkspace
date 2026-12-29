@@ -18,8 +18,9 @@ direct_url="$(php -r '
     }
     echo $url;
 ')"
-DB_URL="$direct_url" php artisan migrate --force
-DB_URL="$direct_url" php artisan db:seed --force
+export DB_URL="$direct_url"
+php artisan migrate --force
+php artisan db:seed --force
 unset direct_url
 [ -L public/storage ] || php artisan storage:link
 chown -R www-data:www-data storage bootstrap/cache
