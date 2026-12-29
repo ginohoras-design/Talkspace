@@ -9,8 +9,18 @@ fi
 sed -i "s/^Listen 80$/Listen ${PORT:-10000}/" /etc/apache2/ports.conf
 sed -i "s/[*]:80>/*:${PORT:-10000}>/" /etc/apache2/sites-available/000-default.conf
 php artisan package:discover --quiet
-php artisan migrate --force
-php artisan db:seed --force
+# Neon migrations need a continuous session. Restrict the change to Neon hosts.
+direct_url="$(php -r '
+    $url = getenv("DB_URL");
+    $host = parse_url($url, PHP_URL_HOST);
+    if ($host && str_ends_with($host, ".neon.tech") && str_contains($host, "-pooler.")) {
+        $url = str_replace("@".$host, "@".str_replace("-pooler.", ".", $host), $url);
+    }
+    echo $url;
+')"
+DB_URL="$direct_url" php artisan migrate --force
+DB_URL="$direct_url" php artisan db:seed --force
+unset direct_url
 [ -L public/storage ] || php artisan storage:link
 chown -R www-data:www-data storage bootstrap/cache
 exec apache2-foreground
